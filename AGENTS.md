@@ -1,0 +1,27 @@
+# AGENTS.md — bibliotheekmb-app
+
+Android app (Kotlin + Jetpack Compose) that shows your reservations and queue position (wachtplek) at Bibliotheek Midden-Brabant, which the official app cannot do. Owner is new to Android: explain steps briefly.
+
+## Cold start
+- Read `HANDOFF.md` (if present), `TASKS.md`, `DECISIONS.md` before exploring or editing.
+- Reference implementation of login + API calls: `~/Documents/Projects/bibliotheekmb-reserveringen/bin/bibliotheekmb` (Python/Playwright). Port its logic, don't reinvent it.
+
+## State sync
+- Verify the build (and tests) works before and after changes.
+- Keep `TASKS.md`, `DECISIONS.md`, `README.md`, `HANDOFF.md` current.
+- Keep this file under 60 lines and `HANDOFF.md` under 40.
+
+## Stack and standards
+- Kotlin, Jetpack Compose, Gradle (Kotlin DSL), WorkManager for background checks.
+- Login: hidden/visible WebView against `middenbrabant.hostedwise.nl`; capture `authorization` + `wise_key` headers from the site's own `/restapi/` requests.
+- Credentials: Android Keystore / EncryptedSharedPreferences only. Never log or commit tokens, passwords or patron ids.
+- Access token lives 5 min, refresh token 30 min, SSO session max 10 h: re-login with stored credentials when needed.
+- Android SDK at `~/Android/Sdk`, Android Studio at `~/Android/android-studio`.
+
+## Verification
+- `./gradlew assembleDebug` (once the project exists); `./gradlew test`.
+- Install on phone: `adb install -r app/build/outputs/apk/debug/app-debug.apk`.
+
+## Git
+- Small atomic commits after verified changes; `git push` to `origin` (main) without asking.
+- Never commit `local.properties`, keystores, credentials.
