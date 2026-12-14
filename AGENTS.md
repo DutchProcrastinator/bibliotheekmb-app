@@ -20,6 +20,7 @@ Android app (Kotlin + Jetpack Compose) that shows your reservations and queue po
 
 ## Verification
 - `./gradlew assembleDebug` (once the project exists); `./gradlew test`.
+- adb is in PATH (`~/.bashrc`). Wireless debugging: port changes after wifi/phone restart, re-run `adb connect <ip>:<port>`.
 - Install on phone: `adb install -r app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Git
