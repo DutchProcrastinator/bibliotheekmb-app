@@ -1,16 +1,14 @@
 ## Completed
-- Docs + public GitHub repo (DutchProcrastinator/bibliotheekmb-app).
-- Auth research: Keycloak (iam-emea.wise.oclc.org, realm middenbrabant), client `opac-via-external-idp`, access token 5 min, refresh 30 min, SSO max 10 h, login via kb.nl (Auth0). Passwords must be stored on device for re-login.
-- Android Studio (`~/Android/android-studio`), SDK (`~/Android/Sdk`: platforms 37.0 + 37.2, build-tools 36.0.0), adb in PATH.
-- 2026-12-19: Compose skeleton (package `nl.dutchprocrastinator.bibliotheekmb`, one placeholder screen). Versions in `gradle/libs.versions.toml`. `./gradlew assembleDebug test` passes.
-
-- 2026-12-19: runs on the emulator (AVD `Medium_Phone_API_37.0`). Login screen + hidden-WebView login (`auth/LoginWebView.kt`) + holds list (`api/`, `ui/HoldsScreen.kt`), state in `AppViewModel`. Verified in a desktop browser: XPath finds the "Klik hier…" button, site uses XHR, kb.nl has `#username`/`#password` on one page.
+- Public repo DutchProcrastinator/bibliotheekmb-app; auth research (Keycloak realm middenbrabant via kb.nl; access 5 min, refresh 30 min, SSO 10 h).
+- Compose app (`nl.dutchprocrastinator.bibliotheekmb`): login screen + hidden-WebView login (`auth/LoginWebView.kt`), holds list (`api/`, `ui/HoldsScreen.kt`), state in `AppViewModel`, Bibliotheek house-style theme.
+- Owner's real login works on the emulator; holds list loads.
+- 2026-12-19 (this session): built debug APK, published GitHub Release v0.1.0 (`bibliotheekmb-0.1.0.apk`); README got an Install section; AGENTS.md got the release procedure.
 
 ## Current State
-- 2026-12-19: owner's real login on the emulator works; holds list loads. If login ever hangs: make the WebView visible (it's 1dp/alpha 0 in `MainActivity.App`) and watch.
-- Build needs `JAVA_HOME=~/Android/android-studio/jbr`; compileSdk 37.2 because Compose 1.13 needs 37.1+.
-
-- 2026-12-19: v0.1.0 debug APK published as GitHub Release (APKs are gitignored; attach to releases with `gh release create`).
+- `./gradlew assembleDebug test` passes (needs `JAVA_HOME=~/Android/android-studio/jbr`; compileSdk 37.2).
+- No uncommitted changes. APK is debug-signed.
+- If login ever hangs: make the WebView visible (1dp/alpha 0 in `MainActivity.App`) and watch.
 
 ## Next Step
-Test on the real phone (SM-S948B). List is polished; the pickup-deadline field name is still unconfirmed (no ready holds yet). Reference: `~/Documents/Projects/bibliotheekmb-reserveringen/bin/bibliotheekmb`.
+Test v0.1.0 on the real phone (SM-S948B). Confirm the pickup-deadline field name once a hold is ready.
+Files: `app/src/main/java/nl/dutchprocrastinator/bibliotheekmb/api/`, `ui/HoldsScreen.kt`; reference `~/Documents/Projects/bibliotheekmb-reserveringen/bin/bibliotheekmb`.

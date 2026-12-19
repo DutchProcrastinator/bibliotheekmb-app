@@ -22,6 +22,7 @@ Android app (Kotlin + Jetpack Compose) that shows your reservations and queue po
 - `./gradlew assembleDebug` (once the project exists); `./gradlew test`.
 - adb is in PATH (`~/.bashrc`). Wireless debugging: port changes after wifi/phone restart, re-run `adb connect <ip>:<port>`.
 - Emulator (no phone needed): AVD `Medium_Phone_API_37.0`; start `~/Android/Sdk/emulator/emulator -avd Medium_Phone_API_37.0` in background, `adb wait-for-device`, install, screenshot with `adb exec-out screencap -p > /tmp/s.png`.
+- Release: bump `versionName`/`versionCode` in `app/build.gradle.kts`, build, then `gh release create vX.Y.Z <apk renamed bibliotheekmb-X.Y.Z.apk>`. APKs are gitignored, never commit them.
 - Install on phone: `adb install -r app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Git
