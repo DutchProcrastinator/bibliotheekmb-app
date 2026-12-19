@@ -12,6 +12,7 @@ Reservation list polished on the emulator; next: real phone.
 - None.
 
 ## Recently Completed
+- [2026-12-19] Released v0.1.1 (launcher icon).
 - [2026-12-19] Launcher icon: Bibliotheek logo (adaptive icon, white background).
 - [2026-12-19] Huisstijl theme (beige/antraciet/wit, rounded cards, status pills, light + dark) per the national Bibliotheek style guide.
 - [2026-12-19] List polish: reserved date, pickup-by date (when sent), last-updated time, empty state; `IN_TRANSPORT` shown as Onderweg and sorted above the queue.

@@ -3,6 +3,7 @@
 - Compose app (`nl.dutchprocrastinator.bibliotheekmb`): login screen + hidden-WebView login (`auth/LoginWebView.kt`), holds list (`api/`, `ui/HoldsScreen.kt`), state in `AppViewModel`, Bibliotheek house-style theme.
 - Owner's real login works on the emulator; holds list loads.
 - 2026-12-19 (this session): built debug APK, published GitHub Release v0.1.0 (`bibliotheekmb-0.1.0.apk`); README got an Install section; AGENTS.md got the release procedure.
+- 2026-12-19: Bibliotheek logo as launcher icon; released v0.1.1.
 
 ## Current State
 - `./gradlew assembleDebug test` passes (needs `JAVA_HOME=~/Android/android-studio/jbr`; compileSdk 37.2).
