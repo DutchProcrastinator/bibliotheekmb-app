@@ -1,10 +1,10 @@
 # TASKS.md — Project State & Continuity Tracker
 
 ## Current Focus
-Bootstrap done (builds); first run on the phone pending. Next: WebView login prototype.
+Bootstrap done (builds); runs on the emulator. Next: WebView login prototype.
 
 ## Immediate Next Steps
-1. Install the debug APK on the phone and check it starts.
+1. (Optional) Install the debug APK on the real phone.
 2. Prototype the WebView login and capture `authorization` + `wise_key` headers.
 3. Fetch `/restapi/patron/<id>/library/I055/hold` and show title + queue position.
 
