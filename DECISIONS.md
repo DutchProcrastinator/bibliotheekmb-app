@@ -13,4 +13,5 @@
 [2026-12-19] Tokens kept in memory only; only username/password are persisted (encrypted).
 [2026-12-19] Hold status `IN_TRANSPORT` (what the API sends) = Onderweg; sort ready > in transit > queue position.
 [2026-12-19] Follow the landelijke huisstijl (huisstijlhandboek juni 2026): beige #FDE5D0, antraciet #39373A, wit; no orange (logo only, too little contrast); white rounded blocks on beige, pill labels. Replaces Material You dynamic colours.
-[2026-12-19] No The Mix font or Bibliotheek logo in the app — both are licensed to VOB members only; system sans with light-weight headings instead.
+[2026-12-19] No The Mix font in the app (licensed to VOB members only); system sans with light-weight headings instead.
+[2026-12-19] Launcher icon = Bibliotheek logo (owner request, overrides the earlier "no logo" call; logo is VOB-licensed, fine for personal use). Adaptive icon from debibliotheken.nl `logo-bieb.jpg` (232 px, no larger/SVG version found) on white.
