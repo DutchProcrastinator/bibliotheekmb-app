@@ -6,3 +6,8 @@
 [2026-12-14] Scope v1: one-time login, reservation list with queue position, pull-to-refresh. v2: widget and change notifications (hourly WorkManager check).
 [2026-12-19] minSdk 31 (Android 12) — needed for Material You dynamic colours; owner's phone runs Android 17.
 [2026-12-19] Distribute by sideloading (adb/APK), not Google Play — personal use; Play costs $25 and needs a 12-tester/14-day closed test for new personal accounts.
+[2026-12-19] Own Keystore AES-GCM wrapper instead of EncryptedSharedPreferences — androidx security-crypto is deprecated.
+[2026-12-19] Native Compose login form + hidden WebView that fills kb.nl — one UI, and the same code path re-logs in silently when the 5-min token expires.
+[2026-12-19] Capture headers with a document-start JS hook on fetch/XHR (plus shouldInterceptRequest) — the site's Angular app uses XHR; WebView has no request-listener like Playwright.
+[2026-12-19] Submit the kb.nl form with requestSubmit(first submit button) — Auth0 needs `action=default` in the form data.
+[2026-12-19] Tokens kept in memory only; only username/password are persisted (encrypted).

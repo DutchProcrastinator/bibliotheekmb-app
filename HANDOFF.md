@@ -4,10 +4,11 @@
 - Android Studio (`~/Android/android-studio`), SDK (`~/Android/Sdk`: platforms 37.0 + 37.2, build-tools 36.0.0), adb in PATH.
 - 2026-12-19: Compose skeleton (package `nl.dutchprocrastinator.bibliotheekmb`, one placeholder screen). Versions in `gradle/libs.versions.toml`. `./gradlew assembleDebug test` passes.
 
+- 2026-12-19: runs on the emulator (AVD `Medium_Phone_API_37.0`). Login screen + hidden-WebView login (`auth/LoginWebView.kt`) + holds list (`api/`, `ui/HoldsScreen.kt`), state in `AppViewModel`. Verified in a desktop browser: XPath finds the "Klik hier…" button, site uses XHR, kb.nl has `#username`/`#password` on one page.
+
 ## Current State
-- 2026-12-19: runs on the emulator (AVD `Medium_Phone_API_37.0`), placeholder screen shows. Not yet tried on the real phone (SM-S948B).
-- Build needs `JAVA_HOME=~/Android/android-studio/jbr` (system JDK 25 untested).
-- Compose 1.13 requires compileSdk 37.1+, hence `release(37) { minorApiLevel = 2 }`.
+- Real login never tried (needs owner's credentials). If it hangs: make the WebView visible (it's 1dp/alpha 0 in `MainActivity.App`) and watch.
+- Build needs `JAVA_HOME=~/Android/android-studio/jbr`; compileSdk 37.2 because Compose 1.13 needs 37.1+.
 
 ## Next Step
-Prototype the WebView login capturing `authorization` + `wise_key` (port from `~/Documents/Projects/bibliotheekmb-reserveringen/bin/bibliotheekmb`).
+Owner logs in on the emulator; fix failures. Then polish the list and test on the real phone (SM-S948B). Reference: `~/Documents/Projects/bibliotheekmb-reserveringen/bin/bibliotheekmb`.

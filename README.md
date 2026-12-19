@@ -10,7 +10,7 @@ Companion to [bibliotheekmb-reserveringen](https://github.com/DutchProcrastinato
 - Later: home-screen widget and notifications when something changes.
 
 ## Tech stack
-Kotlin, Jetpack Compose, WebView-based login, WorkManager. Status: empty app skeleton builds; no features yet.
+Kotlin, Jetpack Compose, WebView-based login, WorkManager. Status: login + reservation list implemented, first real-login test pending.
 
 ## How it works
 The library site has no public API. After login (Keycloak, via kb.nl) the web app calls `/restapi/patron/<id>/library/I055/hold` with a bearer token and a public `wise_key` header; the app captures those from the site's own requests, like the CLI does with Playwright. Tokens expire after 5 minutes, so the app logs in again with the stored credentials when needed.
