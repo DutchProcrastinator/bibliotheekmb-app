@@ -7,8 +7,8 @@
 - 2026-12-19: runs on the emulator (AVD `Medium_Phone_API_37.0`). Login screen + hidden-WebView login (`auth/LoginWebView.kt`) + holds list (`api/`, `ui/HoldsScreen.kt`), state in `AppViewModel`. Verified in a desktop browser: XPath finds the "Klik hier…" button, site uses XHR, kb.nl has `#username`/`#password` on one page.
 
 ## Current State
-- Real login never tried (needs owner's credentials). If it hangs: make the WebView visible (it's 1dp/alpha 0 in `MainActivity.App`) and watch.
+- 2026-12-19: owner's real login on the emulator works; holds list loads. If login ever hangs: make the WebView visible (it's 1dp/alpha 0 in `MainActivity.App`) and watch.
 - Build needs `JAVA_HOME=~/Android/android-studio/jbr`; compileSdk 37.2 because Compose 1.13 needs 37.1+.
 
 ## Next Step
-Owner logs in on the emulator; fix failures. Then polish the list and test on the real phone (SM-S948B). Reference: `~/Documents/Projects/bibliotheekmb-reserveringen/bin/bibliotheekmb`.
+Polish the list (pickup dates, empty state), then test on the real phone (SM-S948B). Reference: `~/Documents/Projects/bibliotheekmb-reserveringen/bin/bibliotheekmb`.
