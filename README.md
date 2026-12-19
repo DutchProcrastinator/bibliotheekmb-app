@@ -10,13 +10,13 @@ Companion to [bibliotheekmb-reserveringen](https://github.com/DutchProcrastinato
 - Later: home-screen widget and notifications when something changes.
 
 ## Tech stack
-Kotlin, Jetpack Compose, WebView-based login, WorkManager. Status: early setup, no app code yet.
+Kotlin, Jetpack Compose, WebView-based login, WorkManager. Status: empty app skeleton builds; no features yet.
 
 ## How it works
 The library site has no public API. After login (Keycloak, via kb.nl) the web app calls `/restapi/patron/<id>/library/I055/hold` with a bearer token and a public `wise_key` header; the app captures those from the site's own requests, like the CLI does with Playwright. Tokens expire after 5 minutes, so the app logs in again with the stored credentials when needed.
 
 ## Development
-Android Studio + Android SDK. Build: `./gradlew assembleDebug`. Install: `adb install -r app/build/outputs/apk/debug/app-debug.apk` (USB debugging on).
+Android Studio + Android SDK (platform 37.2). Use Android Studio's JDK: `export JAVA_HOME=~/Android/android-studio/jbr`. Build: `./gradlew assembleDebug`. Install: `adb install -r app/build/outputs/apk/debug/app-debug.apk` (USB debugging on).
 
 Continuity docs for agents/sessions: `AGENTS.md`, `TASKS.md`, `DECISIONS.md`, `HANDOFF.md`.
 

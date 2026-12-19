@@ -1,12 +1,13 @@
 ## Completed
-- Scaffolded project docs and public GitHub repo (DutchProcrastinator/bibliotheekmb-app); no app code yet.
-- Researched auth: Keycloak (iam-emea.wise.oclc.org, realm middenbrabant), client `opac-via-external-idp`, access token 5 min, refresh 30 min, SSO max 10 h, login via kb.nl (Auth0). Passwords must be stored on device for re-login.
-- Installed Android Studio (`~/Android/android-studio`), SDK (`~/Android/Sdk`: platform 37, build-tools 36.0.0), adb added to PATH in `~/.bashrc`.
-- Phone SM-S948B (Android 17) works over USB and wireless debugging (was 192.168.0.162:37045).
+- Docs + public GitHub repo (DutchProcrastinator/bibliotheekmb-app).
+- Auth research: Keycloak (iam-emea.wise.oclc.org, realm middenbrabant), client `opac-via-external-idp`, access token 5 min, refresh 30 min, SSO max 10 h, login via kb.nl (Auth0). Passwords must be stored on device for re-login.
+- Android Studio (`~/Android/android-studio`), SDK (`~/Android/Sdk`: platforms 37.0 + 37.2, build-tools 36.0.0), adb in PATH.
+- 2026-12-19: Compose skeleton (package `nl.dutchprocrastinator.bibliotheekmb`, one placeholder screen). Versions in `gradle/libs.versions.toml`. `./gradlew assembleDebug test` passes.
 
 ## Current State
-- Clean working tree on `main`, pushed. Nothing built yet.
-- Android Studio not yet used to create a project.
+- Not yet installed on the phone (SM-S948B, Android 17); it wasn't connected.
+- Build needs `JAVA_HOME=~/Android/android-studio/jbr` (system JDK 25 untested).
+- Compose 1.13 requires compileSdk 37.1+, hence `release(37) { minorApiLevel = 2 }`.
 
 ## Next Step
-Create the empty Compose project in this repo (via Android Studio or by hand: `settings.gradle.kts`, `app/build.gradle.kts`, `app/src/main/`), build with `./gradlew assembleDebug` and run it on the phone. Reference logic: `~/Documents/Projects/bibliotheekmb-reserveringen/bin/bibliotheekmb`.
+Connect the phone (`adb connect <ip>:<port>`), `adb install -r app/build/outputs/apk/debug/app-debug.apk`, check it opens. Then prototype the WebView login capturing `authorization` + `wise_key` (port from `~/Documents/Projects/bibliotheekmb-reserveringen/bin/bibliotheekmb`).
