@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -28,29 +30,33 @@ fun LoginScreen(error: String?, onLogin: (String, String) -> Unit, modifier: Mod
     var pass by rememberSaveable { mutableStateOf("") }
     val canSubmit = user.isNotBlank() && pass.isNotEmpty()
 
-    Column(modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text("Inloggen", style = MaterialTheme.typography.headlineMedium)
-        Text(
-            "Gebruik je inlog van bibliotheekmb.nl (via de KB). Je gegevens blijven versleuteld op dit toestel.",
-            style = MaterialTheme.typography.bodyMedium,
-        )
-        OutlinedTextField(
-            value = user, onValueChange = { user = it },
-            label = { Text("E-mailadres of gebruikersnaam") }, singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
-            modifier = Modifier.fillMaxWidth(),
-        )
-        OutlinedTextField(
-            value = pass, onValueChange = { pass = it },
-            label = { Text("Wachtwoord") }, singleLine = true,
-            visualTransformation = PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
-            keyboardActions = KeyboardActions(onDone = { if (canSubmit) onLogin(user, pass) }),
-            modifier = Modifier.fillMaxWidth(),
-        )
-        if (error != null) Text(error, color = MaterialTheme.colorScheme.error)
-        Button(onClick = { onLogin(user, pass) }, enabled = canSubmit, modifier = Modifier.fillMaxWidth()) {
-            Text("Inloggen")
+    Column(modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text("Inloggen", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(horizontal = 8.dp))
+        Card(elevation = CardDefaults.cardElevation(0.dp), modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Text(
+                    "Gebruik je inlog van bibliotheekmb.nl (via de KB). Je gegevens blijven versleuteld op dit toestel.",
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                OutlinedTextField(
+                    value = user, onValueChange = { user = it },
+                    label = { Text("E-mailadres of gebruikersnaam") }, singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                OutlinedTextField(
+                    value = pass, onValueChange = { pass = it },
+                    label = { Text("Wachtwoord") }, singleLine = true,
+                    visualTransformation = PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
+                    keyboardActions = KeyboardActions(onDone = { if (canSubmit) onLogin(user, pass) }),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                if (error != null) Text(error, color = MaterialTheme.colorScheme.error)
+                Button(onClick = { onLogin(user, pass) }, enabled = canSubmit, modifier = Modifier.fillMaxWidth()) {
+                    Text("Inloggen")
+                }
+            }
         }
     }
 }
