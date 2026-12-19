@@ -15,11 +15,12 @@ import nl.dutchprocrastinator.bibliotheekmb.auth.Credentials
 import nl.dutchprocrastinator.bibliotheekmb.auth.LoginResult
 import nl.dutchprocrastinator.bibliotheekmb.auth.LoginWebView
 import nl.dutchprocrastinator.bibliotheekmb.auth.WiseSession
+import java.time.LocalTime
 
 sealed interface UiState {
     data class LoggedOut(val error: String? = null) : UiState
     data object Working : UiState
-    data class Holds(val items: List<Hold>, val error: String? = null) : UiState
+    data class Holds(val items: List<Hold>, val updated: LocalTime, val error: String? = null) : UiState
 }
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
@@ -82,7 +83,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private suspend fun loadHolds() {
         val s = session ?: return
         try {
-            state = UiState.Holds(WiseApi.holds(s))
+            state = UiState.Holds(WiseApi.holds(s), LocalTime.now())
         } catch (e: ApiException) {
             if (e.code == 401) session = null
             showError("Ophalen mislukt (HTTP ${e.code})")

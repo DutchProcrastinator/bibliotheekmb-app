@@ -19,28 +19,63 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import nl.dutchprocrastinator.bibliotheekmb.api.Hold
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
+import java.util.Locale
+
+private val NL = Locale.forLanguageTag("nl-NL")
+private val DAY = DateTimeFormatter.ofPattern("EEEE d MMMM", NL)
+private val DAY_YEAR = DateTimeFormatter.ofPattern("d MMM yyyy", NL)
+private val TIME = DateTimeFormatter.ofPattern("HH:mm", NL)
 
 @Composable
 fun HoldsScreen(
-    items: List<Hold>, error: String?, refreshing: Boolean,
+    items: List<Hold>, updated: LocalTime, error: String?, refreshing: Boolean,
     onRefresh: () -> Unit, onLogout: () -> Unit, modifier: Modifier = Modifier,
 ) {
     PullToRefreshBox(isRefreshing = refreshing, onRefresh = onRefresh, modifier = modifier.fillMaxSize()) {
         LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             item {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        "Reserveringen (${items.size}, ${items.count { it.ready }} klaar)",
-                        style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f),
-                    )
+                    Column(Modifier.weight(1f)) {
+                        Text("Reserveringen", style = MaterialTheme.typography.titleLarge)
+                        val ready = items.count { it.ready }
+                        Text(
+                            "${items.size} totaal" + (if (ready > 0) ", $ready klaar" else "") +
+                                " · bijgewerkt ${updated.format(TIME)}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                     TextButton(onClick = onLogout) { Text("Uitloggen") }
                 }
                 if (error != null) Text(error, color = MaterialTheme.colorScheme.error)
             }
+            if (items.isEmpty()) item { EmptyState() }
             items(items, key = { it.id }) { HoldCard(it) }
         }
+    }
+}
+
+@Composable
+private fun EmptyState() {
+    Column(
+        Modifier.fillMaxWidth().padding(vertical = 64.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text("Geen reserveringen", style = MaterialTheme.typography.titleMedium)
+        Text(
+            "Reserveer een boek in de bibliotheek-app of op de website; het verschijnt hier.\nTrek omlaag om te verversen.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
     }
 }
 
@@ -58,7 +93,27 @@ private fun HoldCard(h: Hold) {
                 if (h.paused) append(" · gepauzeerd")
             }
             Text(line, fontWeight = FontWeight.SemiBold)
-            h.pickup?.let { Text("Ophalen: $it", style = MaterialTheme.typography.bodySmall) }
+            if (h.ready && h.pickupBy != null) {
+                Text("Ophalen uiterlijk ${pickupDay(h.pickupBy)}", fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.primary)
+            }
+            val details = listOfNotNull(
+                h.pickup?.let { "Ophalen in $it" },
+                h.placed?.let { "gereserveerd ${it.format(DAY_YEAR)}" },
+            ).joinToString(" · ")
+            if (details.isNotEmpty()) {
+                Text(details.replaceFirstChar { it.uppercase() }, style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
+    }
+}
+
+private fun pickupDay(d: LocalDate): String {
+    val days = ChronoUnit.DAYS.between(LocalDate.now(), d)
+    return when {
+        days == 0L -> "vandaag"
+        days == 1L -> "morgen"
+        else -> d.format(DAY)
     }
 }

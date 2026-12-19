@@ -6,6 +6,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.time.LocalDate
 
 class HoldParseTest {
     @Test
@@ -21,6 +22,20 @@ class HoldParseTest {
         assertNull(holds[0].queuePosition)
         assertEquals("Klaar om af te halen", holds[0].statusText)
         assertEquals(2, holds[1].queuePosition)
+    }
+
+    @Test
+    fun datesAndTransportStatus() {
+        val json = """{"items":[
+          {"id":"1","title":"A","holdStatus":"IN_TRANSPORT","holdPlacedDate":"2026-12-14"},
+          {"id":"2","title":"B","holdStatus":"AVAILABLE","awaitingPickup":true,"pickupExpiryDate":"2026-12-28T00:00:00"}
+        ]}"""
+        val (ready, transit) = Hold.parseList(json)
+        assertEquals("Onderweg", transit.statusText)
+        assertEquals(LocalDate.of(2026, 12, 14), transit.placed)
+        assertNull(transit.pickupBy)
+        assertEquals(LocalDate.of(2026, 12, 28), ready.pickupBy)
+        assertNull(ready.placed)
     }
 
     @Test

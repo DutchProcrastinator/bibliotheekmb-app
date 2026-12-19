@@ -11,3 +11,4 @@
 [2026-12-19] Capture headers with a document-start JS hook on fetch/XHR (plus shouldInterceptRequest) — the site's Angular app uses XHR; WebView has no request-listener like Playwright.
 [2026-12-19] Submit the kb.nl form with requestSubmit(first submit button) — Auth0 needs `action=default` in the form data.
 [2026-12-19] Tokens kept in memory only; only username/password are persisted (encrypted).
+[2026-12-19] Hold status `IN_TRANSPORT` (what the API sends) = Onderweg; sort ready > in transit > queue position.

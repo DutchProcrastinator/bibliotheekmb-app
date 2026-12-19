@@ -56,7 +56,7 @@ fun App(vm: AppViewModel, modifier: Modifier = Modifier) {
                 CircularProgressIndicator()
                 Text("Inloggen bij de bibliotheek…", Modifier.padding(top = 16.dp))
             }
-            is UiState.Holds -> HoldsScreen(s.items, s.error, vm.refreshing, vm::refresh, vm::logout)
+            is UiState.Holds -> HoldsScreen(s.items, s.updated, s.error, vm.refreshing, vm::refresh, vm::logout)
         }
     }
 }

@@ -1,16 +1,18 @@
 # TASKS.md — Project State & Continuity Tracker
 
 ## Current Focus
-Login + reservation list work on the emulator; next: polish and real phone.
+Reservation list polished on the emulator; next: real phone.
 
 ## Immediate Next Steps
-1. Polish the list (pickup dates, empty state), then try on the real phone.
-2. v2: widget + WorkManager change notifications.
+1. Install on the real phone (SM-S948B) and test.
+2. When a hold becomes ready: confirm the pickup-deadline field name in the API (none seen yet; parser takes any `*expir*`/`pickup*date*` key).
+3. v2: widget + WorkManager change notifications.
 
 ## Active Bugs / Blockers
 - None.
 
 ## Recently Completed
+- [2026-12-19] List polish: reserved date, pickup-by date (when sent), last-updated time, empty state; `IN_TRANSPORT` shown as Onderweg and sorted above the queue.
 - [2026-12-19] First real login on the emulator works (owner-tested); holds list loads.
 - [2026-12-19] Login screen, Keystore-encrypted credentials, hidden-WebView login (header capture via fetch/XHR hook), holds list with pull-to-refresh.
 - [2026-12-19] Compose project skeleton (AGP 9.5.3, Gradle 9.9.4, Kotlin 2.5.0, Compose BOM 2026.12.00, compileSdk 37.2, minSdk 31); `assembleDebug` + `test` pass.

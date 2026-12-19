@@ -11,4 +11,4 @@
 - Build needs `JAVA_HOME=~/Android/android-studio/jbr`; compileSdk 37.2 because Compose 1.13 needs 37.1+.
 
 ## Next Step
-Polish the list (pickup dates, empty state), then test on the real phone (SM-S948B). Reference: `~/Documents/Projects/bibliotheekmb-reserveringen/bin/bibliotheekmb`.
+Test on the real phone (SM-S948B). List is polished; the pickup-deadline field name is still unconfirmed (no ready holds yet). Reference: `~/Documents/Projects/bibliotheekmb-reserveringen/bin/bibliotheekmb`.
