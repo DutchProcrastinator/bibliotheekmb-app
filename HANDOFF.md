@@ -10,5 +10,7 @@
 - 2026-12-19: owner's real login on the emulator works; holds list loads. If login ever hangs: make the WebView visible (it's 1dp/alpha 0 in `MainActivity.App`) and watch.
 - Build needs `JAVA_HOME=~/Android/android-studio/jbr`; compileSdk 37.2 because Compose 1.13 needs 37.1+.
 
+- 2026-12-19: v0.1.0 debug APK published as GitHub Release (APKs are gitignored; attach to releases with `gh release create`).
+
 ## Next Step
 Test on the real phone (SM-S948B). List is polished; the pickup-deadline field name is still unconfirmed (no ready holds yet). Reference: `~/Documents/Projects/bibliotheekmb-reserveringen/bin/bibliotheekmb`.

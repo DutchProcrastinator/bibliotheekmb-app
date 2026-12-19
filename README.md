@@ -4,13 +4,16 @@ Android app that shows your reservations at [Bibliotheek Midden-Brabant](https:/
 
 Companion to [bibliotheekmb-reserveringen](https://github.com/DutchProcrastinator/bibliotheekmb-reserveringen), the CLI/bot this is based on.
 
+## Install
+Download `bibliotheekmb-<version>.apk` from [Releases](https://github.com/DutchProcrastinator/bibliotheekmb-app/releases) on your phone, open it and allow "install unknown apps" for your browser/file manager. Debug-signed for now.
+
 ## Planned features
 - One-time login (credentials stored encrypted with the Android Keystore).
 - Reservation list with queue position and "ready for pickup".
 - Later: home-screen widget and notifications when something changes.
 
 ## Tech stack
-Kotlin, Jetpack Compose, WebView-based login, WorkManager. Status: login + reservation list implemented, first real-login test pending.
+Kotlin, Jetpack Compose, WebView-based login, WorkManager. Status: login + reservation list implemented, working on the emulator with a real account (v0.1.0).
 
 ## How it works
 The library site has no public API. After login (Keycloak, via kb.nl) the web app calls `/restapi/patron/<id>/library/I055/hold` with a bearer token and a public `wise_key` header; the app captures those from the site's own requests, like the CLI does with Playwright. Tokens expire after 5 minutes, so the app logs in again with the stored credentials when needed.
