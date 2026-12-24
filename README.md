@@ -19,7 +19,7 @@ Kotlin, Jetpack Compose, WebView-based login, WorkManager. Status: login + reser
 The library site has no public API. After login (Keycloak, via kb.nl) the web app calls `/restapi/patron/<id>/library/I055/hold` with a bearer token and a public `wise_key` header; the app captures those from the site's own requests, like the CLI does with Playwright. Tokens expire after 5 minutes, so the app logs in again with the stored credentials when needed.
 
 ## Development
-Android Studio + Android SDK (platform 37.2). Use Android Studio's JDK: `export JAVA_HOME=~/Android/android-studio/jbr`. Build: `./gradlew assembleDebug`. Install: `adb install -r app/build/outputs/apk/debug/app-debug.apk` (USB debugging on).
+Android Studio + Android SDK (platform 37.2). Use Android Studio's JDK: `export JAVA_HOME=~/Android/android-studio/jbr`. Put `libraryBranch=<number>` in `local.properties` (your branch: the number after `/branch/` in the library site's URLs). Build: `./gradlew assembleDebug`. Install: `adb install -r app/build/outputs/apk/debug/app-debug.apk` (USB debugging on).
 
 Continuity docs for agents/sessions: `AGENTS.md`, `TASKS.md`, `DECISIONS.md`, `HANDOFF.md`.
 

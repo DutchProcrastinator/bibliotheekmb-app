@@ -27,4 +27,5 @@ Android app (Kotlin + Jetpack Compose) that shows your reservations and queue po
 
 ## Git
 - Small atomic commits after verified changes; `git push` to `origin` (main) without asking.
+- `local.properties` must contain `libraryBranch=<number>` (the owner's branch; built into the APK, so APKs reveal it).
 - Never commit `local.properties`, keystores, credentials.

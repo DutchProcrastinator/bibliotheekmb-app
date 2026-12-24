@@ -1,7 +1,14 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
+
+// Branch number (after /branch/ in the library site's URLs); kept out of the repo.
+val libraryBranch: String = Properties().apply {
+    rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+}.getProperty("libraryBranch") ?: error("Set libraryBranch=<number> in local.properties")
 
 android {
     namespace = "nl.dutchprocrastinator.bibliotheekmb"
@@ -15,6 +22,7 @@ android {
         targetSdk = 37
         versionCode = 2
         versionName = "0.1.1"
+        buildConfigField("String", "LIBRARY_BRANCH", "\"$libraryBranch\"")
     }
 
     buildTypes {
@@ -24,6 +32,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 

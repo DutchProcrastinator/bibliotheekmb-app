@@ -1,5 +1,7 @@
 package nl.dutchprocrastinator.bibliotheekmb.auth
 
+import nl.dutchprocrastinator.bibliotheekmb.BuildConfig
+
 /** Headers the site's own web app sends to /restapi/, captured during login. Kept in memory only. */
 data class WiseSession(
     val wiseKey: String,
@@ -15,7 +17,7 @@ data class WiseSession(
 
 object Wise {
     const val SITE = "https://middenbrabant.hostedwise.nl"
-    const val BRANCH = "0" // the holds list is the same for any branch
+    const val BRANCH = BuildConfig.LIBRARY_BRANCH // from local.properties; the holds list is the same for any branch
     const val LIBRARY = "I055"
     const val HOLDS_PAGE = "$SITE/wise-apps/opac/branch/$BRANCH/my-account/my-holds/physical-materials/STANDARD"
     private val PATRON = Regex("/restapi/patron/([0-9a-f]{32})/")
