@@ -5,7 +5,7 @@ Android app that shows your reservations at [Bibliotheek Midden-Brabant](https:/
 Companion to [bibliotheekmb-reserveringen](https://github.com/DutchProcrastinator/bibliotheekmb-reserveringen), the CLI/bot this is based on.
 
 ## Install
-Download `bibliotheekmb-<version>.apk` from [Releases](https://github.com/DutchProcrastinator/bibliotheekmb-app/releases) on your phone, open it and allow "install unknown apps" for your browser/file manager. Debug-signed for now.
+There are no prebuilt APKs: the number of your library branch is built into the app, so build it yourself (see below).
 
 ## Planned features
 - One-time login (credentials stored encrypted with the Android Keystore).
