@@ -12,4 +12,4 @@
 
 ## Next Step
 Test v0.1.1 on the real phone (SM-S948B). Confirm the pickup-deadline field name once a hold is ready.
-Files: `app/src/main/java/nl/dutchprocrastinator/bibliotheekmb/api/`, `ui/HoldsScreen.kt`; reference `~/Documents/Projects/bibliotheekmb-reserveringen/bin/bibliotheekmb`.
+Files: `app/src/main/java/nl/dutchprocrastinator/bibliotheekmb/api/`, `ui/HoldsScreen.kt`; reference `~/Documents/Projects/home/bibliotheekmb-reserveringen/bin/bibliotheekmb`.

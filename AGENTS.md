@@ -4,7 +4,7 @@ Android app (Kotlin + Jetpack Compose) that shows your reservations and queue po
 
 ## Cold start
 - Read `HANDOFF.md` (if present), `TASKS.md`, `DECISIONS.md` before exploring or editing.
-- Reference implementation of login + API calls: `~/Documents/Projects/bibliotheekmb-reserveringen/bin/bibliotheekmb` (Python/Playwright). Port its logic, don't reinvent it.
+- Reference implementation of login + API calls: `~/Documents/Projects/home/bibliotheekmb-reserveringen/bin/bibliotheekmb` (Python/Playwright). Port its logic, don't reinvent it.
 
 ## State sync
 - Verify the build (and tests) works before and after changes.
